@@ -1,0 +1,6 @@
+{
+  "summary":  "Phase 3A implementation plan for the native Android bridge foundation: keep MainActivity.java unchanged (adding only registerPlugin), enable Kotlin 2.2.20 Gradle support for a separate Kotlin Capacitor plugin, implement safe off-main-thread device/cache/URL methods, keep readAppLog/SAF/Butler/OAuth/downloads/filesystem explicitly deferred with typed serialized errors, preserve browser and Electron behavior, and document the complete capability matrix and bridge contract.",
+  "updatedAt":  "2026-12-25T23:13:18.992841304Z",
+  "requestFeedback":  true,
+  "userFacing":  true
+}

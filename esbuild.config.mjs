@@ -1,0 +1,80 @@
+import path from "path";
+import { fileURLToPath } from "url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const isProduction = process.env.NODE_ENV === "production";
+
+// Path aliases matching tsconfig paths. Each process only gets its own
+// directory and common, so main and renderer can't import each other
+const mainAliases = {
+  common: path.resolve(__dirname, "src/common"),
+  main: path.resolve(__dirname, "src/main"),
+};
+
+const rendererAliases = {
+  common: path.resolve(__dirname, "src/common"),
+  renderer: path.resolve(__dirname, "src/renderer"),
+  static: path.resolve(__dirname, "src/static"),
+};
+
+// Main process config
+export const mainConfig = {
+  tsconfig: "tsconfig.main.json",
+  entryPoints: {
+    main: "src/main/index.ts",
+    "inject-game": "src/main/inject/inject-game.ts",
+    "inject-preload": "src/main/inject/inject-preload.ts",
+    "inject-browser": "src/main/inject/inject-browser.ts",
+  },
+  bundle: true,
+  platform: "node",
+  target: "node24",
+  outdir: "dist/main",
+  // NOTE: Electron supports ESM for main process. Migrating from CJS to ESM is an optional follow-up.
+  outExtension: { ".js": ".bundle.cjs" },
+  format: "cjs",
+  sourcemap: true,
+  minify: isProduction,
+  metafile: true,
+  external: ["electron", "original-fs"],
+  alias: mainAliases,
+  define: {
+    "process.env.NODE_ENV": JSON.stringify(
+      isProduction ? "production" : "development"
+    ),
+  },
+};
+
+// Renderer process config
+export const rendererConfig = {
+  tsconfig: "tsconfig.renderer.json",
+  entryPoints: {
+    renderer: "src/renderer/index.tsx",
+  },
+  bundle: true,
+  platform: "browser",
+  target: "chrome152", // Match Electron 44's Chromium version
+  outdir: "dist/renderer",
+  outExtension: { ".js": ".bundle.js" },
+  format: "iife",
+  globalName: "LIB",
+  sourcemap: true,
+  minify: isProduction,
+  metafile: true,
+  alias: rendererAliases,
+  loader: {
+    ".png": "file",
+    ".svg": "file",
+    ".woff": "file",
+    ".woff2": "file",
+    ".ttf": "file",
+    ".css": "css",
+  },
+  assetNames: "[name]-[hash]",
+  define: {
+    "process.env.NODE_ENV": JSON.stringify(
+      isProduction ? "production" : "development"
+    ),
+    global: "window",
+  },
+};

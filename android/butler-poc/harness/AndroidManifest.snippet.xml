@@ -1,0 +1,18 @@
+<!--
+  Reference manifest snippet for an isolated Android POC test app/module.
+  NOT applied to android/app/src/main/AndroidManifest.xml in Phase 3B.
+
+  Key requirements for executing a packaged Go binary on Android 10+ (API 29+):
+    1. android:extractNativeLibs="true" so PackageManager extracts libbutler.so
+       into applicationInfo.nativeLibraryDir (which has SELinux apk_lib/execute perm).
+    2. Never download and exec binaries from filesDir (blocked by W^X / SELinux).
+    3. For future download/install phases, declare a Foreground Service with an
+       appropriate foregroundServiceType (e.g., dataSync) and keep targetSdk=36 rules in mind.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:extractNativeLibs="true">
+    </application>
+</manifest>

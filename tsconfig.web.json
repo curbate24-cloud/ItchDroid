@@ -1,0 +1,25 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["es2021", "dom", "dom.iterable"],
+    "types": [],
+    "paths": {
+      "common/*": ["./src/common/*"],
+      "renderer/*": ["./src/renderer/*"],
+      "web/*": ["./src/web/*"],
+      "static/*": ["./src/static/*"],
+      "main/inject/inject-preload": ["./src/main/inject/inject-preload"]
+    }
+  },
+  "include": [
+    "src/web/**/*",
+    "src/renderer/**/*",
+    "src/common/**/*",
+    "src/declarations.d.ts",
+    "typings/**/*"
+  ],
+  "exclude": [
+    "src/**/*.test.ts",
+    "src/**/*.test.tsx"
+  ]
+}

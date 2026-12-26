@@ -1,0 +1,45 @@
+import type { mainWorldSupplement } from "main/inject/inject-preload";
+
+const supplement = window as unknown as typeof mainWorldSupplement;
+
+export const url = {
+  parse: supplement.nodeUrl.parse,
+  format: supplement.nodeUrl.format,
+};
+
+export const querystring = {
+  stringify: supplement.querystring.stringify,
+  parse: supplement.querystring.parse,
+};
+
+export const github = {
+  fetchReleases: supplement.github.fetchReleases,
+};
+
+export const electron = supplement.electron;
+
+export const useragent = {
+  userAgent: supplement.useragent.userAgent,
+};
+
+export const resources = {
+  getImageURL: supplement.resources.getImageURL,
+};
+
+export const paths = {
+  legacyMarketPath: supplement.paths.legacyMarketPath,
+};
+
+export const files = {
+  readAppLog: supplement.files.readAppLog,
+  pathKind: supplement.files.pathKind,
+};
+
+export const sysinfo = {
+  report: supplement.sysinfo.report,
+};
+
+export const butlerd = {
+  rcall: supplement.butlerd.rcall2,
+  createRequest: supplement.butlerd.createRequest,
+};

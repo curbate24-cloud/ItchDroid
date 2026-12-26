@@ -1,0 +1,14 @@
+.modalWidget {
+  padding: 20px;
+  flex-grow: 1;
+  overflow-y: auto;
+
+  strong {
+    font-weight: bold;
+  }
+
+  p {
+    line-height: 1.4;
+    margin: 8px 0;
+  }
+}

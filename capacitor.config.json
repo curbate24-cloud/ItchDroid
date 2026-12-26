@@ -1,0 +1,30 @@
+{
+  "appId": "io.itch.unofficial.app",
+  "appName": "itch (Unofficial)",
+  "webDir": "dist/web",
+  "backgroundColor": "#141414",
+  "android": {
+    "backgroundColor": "#141414",
+    "allowMixedContent": false,
+    "captureInput": false,
+    "webContentsDebuggingEnabled": true
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 3000,
+      "launchAutoHide": false,
+      "launchFadeOutDuration": 200,
+      "backgroundColor": "#141414",
+      "androidSplashResourceName": "splash",
+      "androidScaleType": "CENTER",
+      "showSpinner": false,
+      "splashFullScreen": false,
+      "splashImmersive": false
+    },
+    "StatusBar": {
+      "overlaysWebView": false,
+      "style": "DARK",
+      "backgroundColor": "#141414"
+    }
+  }
+}

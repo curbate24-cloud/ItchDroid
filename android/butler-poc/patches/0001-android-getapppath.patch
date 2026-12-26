@@ -1,0 +1,13 @@
+diff --git a/butlerd/getapppath_others.go b/butlerd/getapppath_others.go
+index 0000000..1111111 100644
+--- a/butlerd/getapppath_others.go
++++ b/butlerd/getapppath_others.go
+@@ -16,7 +16,7 @@ func getAppPath(appName string) string {
+ 	case "windows":
+ 		appData := os.Getenv("APPDATA")
+ 		return filepath.Join(appData, appName)
+-	case "linux":
++	case "linux", "android":
+ 		configPath := os.Getenv("XDG_CONFIG_HOME")
+ 		if configPath != "" {
+ 			return filepath.Join(configPath, appName)

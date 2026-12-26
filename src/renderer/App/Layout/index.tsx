@@ -1,0 +1,44 @@
+import classNames from "classnames";
+import { ambientWind } from "common/util/navigation";
+import React from "react";
+import HintTooltip from "renderer/App/HintTooltip";
+import NonLocalIndicator from "renderer/App/Layout/NonLocalIndicator";
+import StatusBar from "renderer/App/Layout/StatusBar";
+import { useAppSelector } from "renderer/hooks/redux";
+import { ProfileProvider } from "renderer/hooks/useProfile";
+import GateScene from "renderer/scenes/GateScene";
+import HubScene from "renderer/scenes/HubScene";
+import styles from "./Layout.module.css";
+
+/**
+ * Top-level component in the app, decides which page to show
+ */
+const Layout = () => {
+  const maximized = useAppSelector(
+    (rs) => rs.winds[ambientWind()]?.native.maximized ?? false
+  );
+  const hasModal = useAppSelector(
+    (rs) => (rs.winds[ambientWind()]?.modals.length ?? 0) > 0
+  );
+  const setupDone = useAppSelector((rs) => rs.setup.done);
+  const profile = useAppSelector((rs) => rs.profile.profile);
+
+  return (
+    <div className={classNames(styles.layout, maximized && styles.maximized)}>
+      {setupDone && profile ? (
+        <ProfileProvider value={profile}>
+          <HubScene />
+        </ProfileProvider>
+      ) : (
+        <GateScene />
+      )}
+      {ambientWind() === "root" ? <StatusBar /> : null}
+      {/* while a modal is open, its own HintTooltip instance takes
+          over: this one would shine through the translucent backdrop */}
+      {hasModal ? null : <HintTooltip />}
+      <NonLocalIndicator />
+    </div>
+  );
+};
+
+export default Layout;

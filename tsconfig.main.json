@@ -1,0 +1,18 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["es2021"],
+    "types": ["node"],
+    "paths": {
+      "common/*": ["./src/common/*"],
+      "main/*": ["./src/main/*"]
+    }
+  },
+  "include": [
+    "src/main/**/*",
+    "src/common/**/*",
+    "src/declarations.d.ts",
+    "typings/**/*"
+  ],
+  "exclude": ["src/main/inject/**/*"]
+}

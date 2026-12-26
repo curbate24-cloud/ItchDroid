@@ -1,0 +1,22 @@
+.newVersionAvailable {
+  align-self: stretch;
+  font-weight: bold;
+  padding: 0 0.5em;
+  margin-right: 1em;
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.4em;
+  border-radius: 2px;
+
+  &:hover {
+    background: var(--base-background);
+    cursor: pointer;
+  }
+
+  /* as tall as the title bar, an outer ring would leave the window */
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+}
