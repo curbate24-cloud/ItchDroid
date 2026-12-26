@@ -1,0 +1,32 @@
+name: Unzip itch.zip in place
+
+on:
+  workflow_dispatch:
+    inputs:
+      zip_path:
+        description: "Path to zip inside repo"
+        required: true
+        default: "itch.zip"
+
+permissions:
+  contents: write
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract zip to its own directory
+        run: |
+          ZIP_PATH="${{ inputs.zip_path }}"
+          TARGET_DIR="$(dirname "$ZIP_PATH")"
+          unzip -o "$ZIP_PATH" -d "$TARGET_DIR"
+
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@github.com"
+          git add -A
+          git commit -m "Extract ${{ inputs.zip_path }} in place" || exit 0
+          git push
